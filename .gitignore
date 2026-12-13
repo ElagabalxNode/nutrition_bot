@@ -3,6 +3,12 @@
 
 # Database files
 *.db
+*.db-wal
+*.db-shm
+
+# Docker volumes
+data/
+files/
 
 # Python
 __pycache__/

@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    container_name: elinanutrition-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DB_PATH=/app/data/users.db
+    volumes:
+      - ./data:/app/data
+      - ./files:/app/files:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
